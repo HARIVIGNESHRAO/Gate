@@ -11,10 +11,10 @@ export const resources = [
   {
     type: 'PREVIOUS-YEAR QUESTIONS',
     title: 'GATE Overflow PDFs',
-    description: 'Download GATE Overflow question collections and work through previous-year problems offline.',
-    source: 'GitHub',
-    action: 'View PDF repository',
-    href: 'https://github.com/GATEOverflow/GO-PDFs',
+    description: 'Read previous-year questions in the built-in reader or download a volume for offline practice.',
+    source: 'GATE Overflow',
+    action: 'Read PDFs',
+    href: '#pdf-library',
     icon: 'file',
   },
   {

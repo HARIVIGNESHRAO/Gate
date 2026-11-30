@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { resources, subjects } from './data';
+import PdfLibrary from './pdf-library';
 
 const storageKey = 'gate-workbench-revised';
 
@@ -79,11 +80,16 @@ export default function Home() {
                 <p className="resource-type">{resource.type}</p>
                 <h3>{resource.title}</h3>
                 <p className="card-description">{resource.description}</p>
-                <a className="resource-link" href={resource.href} target="_blank" rel="noopener noreferrer" aria-label={`${resource.action} (opens in a new tab)`}>{resource.action}</a>
+                {resource.href.startsWith('#') ? (
+                  <a className="resource-link" href={resource.href}>{resource.action}</a>
+                ) : (
+                  <a className="resource-link" href={resource.href} target="_blank" rel="noopener noreferrer" aria-label={`${resource.action} (opens in a new tab)`}>{resource.action}</a>
+                )}
               </article>
             ))}
           </div>
         </section>
+        <PdfLibrary />
         <section className="section tracker-section" id="subjects" aria-labelledby="subjects-title">
           <div className="section-heading">
             <h2 id="subjects-title">Subject tracker</h2>
