@@ -1,0 +1,45 @@
+export const resources = [
+  {
+    type: 'TEXTBOOK EXERCISES',
+    title: 'Standard Book Exercises',
+    description: 'Find relevant textbook chapters and practice selected exercises with GATE Overflow discussions.',
+    source: 'GATE Overflow',
+    action: 'Browse exercises',
+    href: 'https://gateoverflow.in/blog/8748/standard-book-exercise-questions-for-computer-science',
+    icon: 'book',
+  },
+  {
+    type: 'PREVIOUS-YEAR QUESTIONS',
+    title: 'GATE Overflow PDFs',
+    description: 'Download GATE Overflow question collections and work through previous-year problems offline.',
+    source: 'GitHub',
+    action: 'View PDF repository',
+    href: 'https://github.com/GATEOverflow/GO-PDFs',
+    icon: 'file',
+  },
+  {
+    type: 'PRACTICE & MOCK TESTS',
+    title: '10Tracker GATE CSE',
+    description: 'Practice topic-wise MCQs, fit in a daily set, or test your pacing with a full-length mock.',
+    source: '10Tracker',
+    action: 'Open practice hub',
+    href: 'https://10tracker.com/gate-cse',
+    icon: 'target',
+  },
+];
+
+export const subjects = [
+  ['c', 'C Programming', 'C', 'Pointers, arrays, recursion'],
+  ['ds', 'Data Structures', 'DS', 'Stacks, queues, trees, hashing'],
+  ['algo', 'Algorithms', 'AL', 'Complexity, graphs, dynamic programming'],
+  ['os', 'Operating Systems', 'OS', 'Processes, scheduling, virtual memory'],
+  ['db', 'Databases', 'DB', 'SQL, normalization, transactions'],
+  ['cn', 'Computer Networks', 'CN', 'Routing, TCP/IP, application protocols'],
+  ['toc', 'Theory of Computation', 'TC', 'Automata, grammars, decidability'],
+  ['cd', 'Compiler Design', 'CD', 'Lexing, parsing, intermediate code'],
+  ['co', 'Computer Organization', 'CO', 'Pipelining, caches, instruction sets'],
+  ['dl', 'Digital Logic', 'DL', 'Boolean algebra, combinational and sequential circuits'],
+  ['dm', 'Discrete Mathematics', 'DM', 'Logic, combinatorics, graph theory'],
+  ['em', 'Engineering Mathematics', 'EM', 'Linear algebra, calculus, probability'],
+  ['ga', 'General Aptitude', 'GA', 'Verbal, quantitative, analytical and spatial aptitude'],
+];
