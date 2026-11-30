@@ -147,3 +147,13 @@ footer { border-top: 1px solid var(--line); background: white; }
 .pdf-library button[aria-pressed="true"] { background: var(--green); color: white; }
 .pdf-library a { color: var(--green); font-size: .9rem; font-weight: 650; }
 .pdf-preview iframe { display: block; border: 0; width: 100%; height: clamp(360px, 75vh, 900px); background: var(--paper); }
+
+.header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.25rem; }
+.exam-switch { flex: none; }
+.upsc-title { font-size: clamp(2rem, 5vw, 3.5rem); }
+.upsc-card { max-width: 560px; }
+.upsc-card h2 { font-size: 1.25rem; margin-bottom: 1rem; }
+@media (max-width: 690px) {
+  .header-controls { justify-content: flex-start; }
+  .header-inner { flex-wrap: wrap; padding-block: .65rem; }
+}
