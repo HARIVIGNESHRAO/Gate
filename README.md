@@ -19,7 +19,7 @@ Open http://localhost:3000.
 2. Select **Next.js (Static HTML Export)**. Set the build command to `npm run build` and the output directory to `out`.
 3. Deploy. The site uses a static export with a Pages Function for PDF streaming. No environment variables are required.
 
-The PDF reader streams the two original GATE Overflow volumes through a Pages Function. Use Git integration so Cloudflare picks up the root `functions/` directory. No PDF files are stored in the repository.
+The PDF reader streams the original GATE Overflow volumes and the UPSC Google Docs PDF export through a Pages Function. Use Git integration so Cloudflare picks up the root `functions/` directory. No PDF files are stored in the repository.
 
 To preview the PDF reader locally, build the site and run `npx wrangler pages dev out` from the project root. The plain Next.js dev server previews the rest of the site.
 

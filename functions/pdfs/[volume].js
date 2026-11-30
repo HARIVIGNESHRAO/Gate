@@ -1,8 +1,15 @@
 const release = 'https://github.com/GATEOverflow/GO-PDFs/releases/download/gatecse-2026';
 
+const sources = new Map([
+  ['volume1.pdf', `${release}/volume1.pdf`],
+  ['volume2.pdf', `${release}/volume2.pdf`],
+  ['upsc-study-document.pdf', 'https://docs.google.com/document/d/1t7X_ac56XIeI7oWp0u-uj7q7gCOO7t0rI1yiRnanDV4/export?format=pdf'],
+]);
+
 export async function onRequest({ request, params }) {
   const { volume } = params;
-  if (volume !== 'volume1.pdf' && volume !== 'volume2.pdf') {
+  const source = sources.get(volume);
+  if (!source) {
     return new Response('PDF not found.', { status: 404 });
   }
 
@@ -17,9 +24,14 @@ export async function onRequest({ request, params }) {
   }
 
   try {
-    const upstream = await fetch(`${release}/${volume}`, { method: request.method, headers });
+    const upstream = await fetch(source, { method: request.method, headers });
     if (!upstream.ok && upstream.status !== 416) {
       return new Response('PDF temporarily unavailable. Try the original download.', { status: 502 });
+    }
+
+    const contentType = upstream.headers.get('Content-Type')?.split(';')[0].trim();
+    if (upstream.ok && contentType !== 'application/pdf' && contentType !== 'application/octet-stream') {
+      return new Response('PDF temporarily unavailable. Open the original document.', { status: 502 });
     }
 
     const responseHeaders = new Headers({
@@ -33,7 +45,9 @@ export async function onRequest({ request, params }) {
       if (value) responseHeaders.set(name, value);
     }
 
-    if (upstream.ok) responseHeaders.set('Cache-Control', 'public, max-age=3600');
+    if (upstream.ok) {
+      responseHeaders.set('Cache-Control', volume === 'upsc-study-document.pdf' ? 'no-store' : 'public, max-age=3600');
+    }
     return new Response(upstream.body, { status: upstream.status, headers: responseHeaders });
   } catch {
     return new Response('PDF temporarily unavailable. Try the original download.', { status: 502 });

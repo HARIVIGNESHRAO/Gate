@@ -5,6 +5,7 @@ import { resources, subjects } from './data';
 import PdfLibrary from './pdf-library';
 
 const storageKey = 'gate-workbench-revised';
+const upscPdf = '/pdfs/upsc-study-document.pdf';
 const upscDocument = 'https://docs.google.com/document/u/0/d/1t7X_ac56XIeI7oWp0u-uj7q7gCOO7t0rI1yiRnanDV4/mobilebasic';
 
 function Icon({ name }) {
@@ -133,11 +134,18 @@ export default function Home() {
           <div className="section-heading">
             <h1 className="upsc-title" id="upsc-title">UPSC preparation</h1>
           </div>
-          <article className="card upsc-card">
-            <div className="card-top"><Icon name="file" /><span className="source">Google Docs</span></div>
-            <h2>UPSC study document</h2>
-            <a className="resource-link" href={upscDocument} target="_blank" rel="noopener noreferrer" aria-label="Open UPSC study document in a new tab">Open Google Doc</a>
-          </article>
+          <div className="pdf-library">
+            <div className="pdf-toolbar">
+              <a href={upscPdf} target="_blank" rel="noopener noreferrer">Open PDF in a new tab</a>
+              <a href={upscPdf} download>Download PDF</a>
+              <a href={upscDocument} target="_blank" rel="noopener noreferrer">Open Google Doc</a>
+            </div>
+            {exam === 'upsc' && (
+              <div className="pdf-preview">
+                <iframe title="UPSC study document" src={upscPdf} />
+              </div>
+            )}
+          </div>
         </section>
       </main>
       <footer><div className="wrap footer-inner"><span className="brand">GATE Workbench</span><a href="#main">Back to top</a></div></footer>

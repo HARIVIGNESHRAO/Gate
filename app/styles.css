@@ -151,8 +151,6 @@ footer { border-top: 1px solid var(--line); background: white; }
 .header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.25rem; }
 .exam-switch { flex: none; }
 .upsc-title { font-size: clamp(2rem, 5vw, 3.5rem); }
-.upsc-card { max-width: 560px; }
-.upsc-card h2 { font-size: 1.25rem; margin-bottom: 1rem; }
 @media (max-width: 690px) {
   .header-controls { justify-content: flex-start; }
   .header-inner { flex-wrap: wrap; padding-block: .65rem; }
